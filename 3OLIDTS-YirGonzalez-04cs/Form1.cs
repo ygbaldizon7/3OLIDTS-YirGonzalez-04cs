@@ -15,7 +15,7 @@ namespace _3OLIDTS_YirGonzalez_04cs
 {
     public partial class Form1 : Form
     {
-        string ConexionSQL = "Server=localhost;Port=3306;Database=formulario3n;Uid=root;Pwd=;";
+        string ConexionSQL = "Server=localhost;Port=3306;Database=formulario3o;Uid=root;Pwd=;";
         public Form1()
         {
             InitializeComponent();
@@ -26,13 +26,12 @@ namespace _3OLIDTS_YirGonzalez_04cs
             tbNmbre.TextChanged += ValidarNombre;
             tbApellidos.TextChanged += ValidarApellidos;
         }
-
         private void InsertarRegistro(string nombre, string apellido, int edad, string genero, decimal estatura, string telefono)
         {
             using (MySqlConnection conn = new MySqlConnection(ConexionSQL))
             {
                 conn.Open();
-                string insertQuery = "INSERT INTO registro (nombre, apellidos, telefono,estatura, edad, genero) " +
+                string insertQuery = "INSERT INTO registro (nombre, apellidos, Telefono,estatura, edad, genero) " +
                     "VALUES(@Nombre, @Apellidos, @Telefono,@Estatura, @Edad, @Genero)";
                 using (MySqlCommand comando = new MySqlCommand(insertQuery, conn)) {
                     comando.Parameters.AddWithValue("@Nombre", nombre);
@@ -85,7 +84,8 @@ namespace _3OLIDTS_YirGonzalez_04cs
                 EsTextoValido(nombres) && EsTextoValido(apellidos))
             {
                 // Crear una cadena con los datos
-                string datos = $"Nombres: {nombres}\r\nApellidos: {apellidos}\r\nTeléfono: {telefono} kg\r\nEstatura: {estatura} cm\r\nEdad: {edad} años\r\nGénero: {genero}\r\n";
+                string datos = $"Nombres: {nombres}\r\nApellidos: {apellidos}\r\nTeléfono: {telefono} " +
+                    $"kg\r\nEstatura: {estatura} cm\r\nEdad: {edad} años\r\nGénero: {genero}\r\n";
 
                 // Guardar los datos en un archivo de texto
                 string rutaArchivo = "C:/Users/ygbal/Documents/3o12.txt";
@@ -110,7 +110,6 @@ namespace _3OLIDTS_YirGonzalez_04cs
                         MessageBox.Show("Datos insertados en la Base de Datos:\n\n" + datos, "Información BD", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
-
                 // Mostrar un mensaje con los datos capturados
                 //MessageBox.Show("Datos guardados con éxito:\n\n" + datos, "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -169,17 +168,14 @@ namespace _3OLIDTS_YirGonzalez_04cs
             string input = textBox.Text;
             // Eliminar espacios en blanco y guiones si es necesario
             //input = input.Replace(" ", "").Replace("-", "");
-            if (input.Length > 10)
+            if (input.Length == 10 && EsEnteroValidoDe10Digitos(input))
             {
-                if (!EsEnteroValidoDe10Digitos(input))
-                {
-                    MessageBox.Show("Por favor, ingrese un número de teléfono válido de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    textBox.Clear();
-                }
-            }
-            else if (!EsEnteroValidoDe10Digitos(input))
-            {
-                MessageBox.Show("Por favor, ingrese un número de teléfono válido de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Por favor, ingrese un número de teléfono válido de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.BackColor = Color.Green;
+                //textBox.Clear();
+            } else {
+                //MessageBox.Show("Por favor, ingrese un número de teléfono válido de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.BackColor = Color.Red;
             }
         }
 
