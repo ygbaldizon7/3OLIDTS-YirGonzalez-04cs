@@ -62,10 +62,10 @@ namespace _3OLIDTS_YirGonzalez_04cs
             // 
             this.lbApellidos.AutoSize = true;
             this.lbApellidos.BackColor = System.Drawing.Color.Transparent;
-            this.lbApellidos.Font = new System.Drawing.Font("Carlito", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbApellidos.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbApellidos.Location = new System.Drawing.Point(75, 51);
             this.lbApellidos.Name = "lbApellidos";
-            this.lbApellidos.Size = new System.Drawing.Size(80, 19);
+            this.lbApellidos.Size = new System.Drawing.Size(92, 20);
             this.lbApellidos.TabIndex = 1;
             this.lbApellidos.Text = "Aplelidos :";
             // 
@@ -73,10 +73,10 @@ namespace _3OLIDTS_YirGonzalez_04cs
             // 
             this.lbTelefono.AutoSize = true;
             this.lbTelefono.BackColor = System.Drawing.Color.Transparent;
-            this.lbTelefono.Font = new System.Drawing.Font("Carlito", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbTelefono.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbTelefono.Location = new System.Drawing.Point(78, 85);
             this.lbTelefono.Name = "lbTelefono";
-            this.lbTelefono.Size = new System.Drawing.Size(76, 19);
+            this.lbTelefono.Size = new System.Drawing.Size(89, 20);
             this.lbTelefono.TabIndex = 2;
             this.lbTelefono.Text = "Teléfono :";
             // 
@@ -217,7 +217,7 @@ namespace _3OLIDTS_YirGonzalez_04cs
             this.Controls.Add(this.lbApellidos);
             this.Controls.Add(this.lbNombre);
             this.Name = "Form1";
-            this.Text = "Actividad 4 - Formulario Basico";
+            this.Text = "Actividad 4 Rama03 - Formulario Basico";
             this.gbGenero.ResumeLayout(false);
             this.gbGenero.PerformLayout();
             this.ResumeLayout(false);
