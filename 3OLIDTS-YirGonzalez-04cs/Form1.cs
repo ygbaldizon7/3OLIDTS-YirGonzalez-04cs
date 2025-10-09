@@ -8,24 +8,43 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO; //Libreria para lectura y escritura de archivos
-using System.Text.RegularExpressions; // Libreria para analisis de formatod de textox
+using System.Text.RegularExpressions; // Libreria para analisis de formatod de texto
+using MySql.Data.MySqlClient; // Libreria externa para la conexión a la base de datos
 
 namespace _3OLIDTS_YirGonzalez_04cs
 {
     public partial class Form1 : Form
     {
+        string ConexionSQL = "Server=localhost;Port=3306;Database=formulario3o;Uid=root;Pwd=;";
         public Form1()
         {
             InitializeComponent();
             // Agregar controladores de eventos TextChanged a los campos
             tbEdad.TextChanged += ValidarEdad;
             tbEstatura.TextChanged += ValidarEstatura;
-            tbTelefono.TextChanged += ValidarTelefono;
+            tbTelefono.Leave += ValidarTelefono;
             tbNmbre.TextChanged += ValidarNombre;
             tbApellidos.TextChanged += ValidarApellidos;
         }
-
- 
+        private void InsertarRegistro(string nombre, string apellido, int edad, string genero, decimal estatura, string telefono)
+        {
+            using (MySqlConnection conn = new MySqlConnection(ConexionSQL))
+            {
+                conn.Open();
+                string insertQuery = "INSERT INTO registro (nombre, apellidos, Telefono,estatura, edad, genero) " +
+                    "VALUES(@Nombre, @Apellidos, @Telefono,@Estatura, @Edad, @Genero)";
+                using (MySqlCommand comando = new MySqlCommand(insertQuery, conn)) {
+                    comando.Parameters.AddWithValue("@Nombre", nombre);
+                    comando.Parameters.AddWithValue("@Apellidos", apellido);
+                    comando.Parameters.AddWithValue("@Telefono", telefono);
+                    comando.Parameters.AddWithValue("@Estatura",estatura);
+                    comando.Parameters.AddWithValue("@Edad",edad);
+                    comando.Parameters.AddWithValue("@Genero", genero);
+                    comando.ExecuteNonQuery(); // Se realiza la inserción a la BD
+                }
+                conn.Close();
+            }
+        }
 
         private void brnLimpiar_Click(object sender, EventArgs e)
         {
@@ -38,39 +57,7 @@ namespace _3OLIDTS_YirGonzalez_04cs
             rbMasculino.Checked = false;
         }
 
-        /*private void btnGuardar_Click(object sender, EventArgs e)
-        {
-            string apellidos = tbApellidos.Text;
-            string nombre = tbNmbre.Text;
-            string tel = tbTelefono.Text;
-            string edad = tbEdad.Text;
-            string estatura = tbEstatura.Text;
-            string genero = "";
-            if (rbFemenino.Checked)
-            {
-                genero = "Femenino";
-            }
-            else if (rbMasculino.Checked) {
-                genero = "Masculino";
-            }
-            string datos = $"Nombre : {nombre}\r\nApellidos : {apellidos}\r\n" +
-                $"Teléfono : {tel}\r\nEstatura : {estatura}\r\n" +
-                $"Edad : {edad}\r\nGenero : {genero}\r\n";
-           
-            //string ruta = "C:/Users/ygbal/Downloads/3OLIDTS2025.txt";
-            //string ruta = "C:\\Users\\ygbal\\Downloads\\3OLIDTS2025.txt";
-            string ruta = @"C:\Users\ygbal\Downloads\3OLIDTS2025.txt";
-            bool archivoExiste = File.Exists(ruta);
-            using (StreamWriter writer = new StreamWriter(ruta, true)) 
-            {
-                if (archivoExiste) {
-                    writer.WriteLine();
-                }
-                writer.WriteLine(datos);
-            }
-            MessageBox.Show(datos, "Valores ingresados",
-               MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }*/
+      
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
@@ -97,7 +84,8 @@ namespace _3OLIDTS_YirGonzalez_04cs
                 EsTextoValido(nombres) && EsTextoValido(apellidos))
             {
                 // Crear una cadena con los datos
-                string datos = $"Nombres: {nombres}\r\nApellidos: {apellidos}\r\nTeléfono: {telefono} kg\r\nEstatura: {estatura} cm\r\nEdad: {edad} años\r\nGénero: {genero}\r\n";
+                string datos = $"Nombres: {nombres}\r\nApellidos: {apellidos}\r\nTeléfono: {telefono} " +
+                    $"kg\r\nEstatura: {estatura} cm\r\nEdad: {edad} años\r\nGénero: {genero}\r\n";
 
                 // Guardar los datos en un archivo de texto
                 string rutaArchivo = "C:/Users/ygbal/Documents/3o12.txt";
@@ -118,11 +106,12 @@ namespace _3OLIDTS_YirGonzalez_04cs
                         }
 
                         writer.WriteLine(datos);
+                        InsertarRegistro(nombres,apellidos, int.Parse(edad),genero,decimal.Parse(estatura), telefono);
+                        MessageBox.Show("Datos insertados en la Base de Datos:\n\n" + datos, "Información BD", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
-
                 // Mostrar un mensaje con los datos capturados
-                MessageBox.Show("Datos guardados con éxito:\n\n" + datos, "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                //MessageBox.Show("Datos guardados con éxito:\n\n" + datos, "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
@@ -179,17 +168,14 @@ namespace _3OLIDTS_YirGonzalez_04cs
             string input = textBox.Text;
             // Eliminar espacios en blanco y guiones si es necesario
             //input = input.Replace(" ", "").Replace("-", "");
-            if (input.Length > 10)
+            if (input.Length == 10 && EsEnteroValidoDe10Digitos(input))
             {
-                if (!EsEnteroValidoDe10Digitos(input))
-                {
-                    MessageBox.Show("Por favor, ingrese un número de teléfono válido de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    textBox.Clear();
-                }
-            }
-            else if (!EsEnteroValidoDe10Digitos(input))
-            {
-                MessageBox.Show("Por favor, ingrese un número de teléfono válido de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Por favor, ingrese un número de teléfono válido de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.BackColor = Color.Green;
+                //textBox.Clear();
+            } else {
+                //MessageBox.Show("Por favor, ingrese un número de teléfono válido de 10 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.BackColor = Color.Red;
             }
         }
 
